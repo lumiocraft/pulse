@@ -4,6 +4,8 @@
 
 <h1 align="center">Lumio Pulse</h1>
 
+<p align="center"><a href="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/lumiocraft/lumio-pulse/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-pulse" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></p>
+
 <p align="center">
   A small, dark, glowing audio visualizer for your Windows desktop.<br>
   Twelve themes, six modes, one to three panels. Light on CPU, no account, no network. Windows 10 and 11. Free and open source (MIT).
