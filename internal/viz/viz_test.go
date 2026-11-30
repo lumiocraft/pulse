@@ -3,7 +3,7 @@ package viz
 import (
 	"testing"
 
-	"github.com/botyoiu852/lumio-pulse/internal/beat"
+	"github.com/lumiocraft/lumio-pulse/internal/beat"
 )
 
 func play(m *Model, n int) {

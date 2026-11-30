@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-pulse
+module github.com/lumiocraft/lumio-pulse
 
 go 1.26.6
 
