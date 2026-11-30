@@ -1,2 +1,75 @@
-# lumio-pulse
-Dark, glowing audio visualizer themes for your Windows desktop. Neon, Aura, Void, Glitch, Synthwave, Matrix. Pure Go, MIT.
+<p align="center">
+  <img src="assets/demo.gif" alt="Lumio Pulse: dark glowing audio visualizer themes" width="640">
+</p>
+
+<h1 align="center">Lumio Pulse</h1>
+
+<p align="center">
+  A small, dark, glowing audio visualizer for your Windows desktop.<br>
+  Eight themes, four modes, one to three panels. Light on CPU, no account, no network. Windows 10 and 11. Free and open source (MIT).
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Download for Windows</b></a>
+  &nbsp;|&nbsp;
+  <a href="#use-it">Use it</a>
+  &nbsp;|&nbsp;
+  <a href="#build-it-yourself">Build it yourself</a>
+</p>
+
+---
+
+<p align="center"><img src="assets/themes.png" alt="Every theme in every mode" width="720"></p>
+
+## What it does
+
+- Play any music or video audio. A transparent, always-on-top panel reacts on the beat.
+- **Themes:** Neon, Aura, Void (pure black and white), Glitch (slices on the drop), Synthwave, Matrix, Ember, Ice.
+- **Modes:** Bars, Mirror, Radial, Wave, or "Surprise me" (changes every 16 beats).
+- One, two or three panels side by side, each in a different theme.
+- Hides itself in full-screen games and videos, click-through option, drag it anywhere, remembers its place.
+- Silence dims it. It never covers what you are watching when you do not want it to.
+
+## Use it
+
+| Action | What happens |
+| --- | --- |
+| Play music | The panel moves with the beat |
+| Click the panel | A manual kick |
+| Drag the panel | Moves it, position is saved |
+| Right-click the panel or tray icon | Menu: Pause, Theme, Panels, Mode, Size, Hide in full-screen, Click-through, Reduced motion, Demo mode, Filming stage, Start with Windows, Quit |
+
+Command line (all optional): `lumio-pulse.exe --scale 1.4`, `--export-gif x.gif`, `--export-sheet x.png`, `--version`, `--selftest`.
+
+Settings live in `%AppData%\Lumio\Pulse\config.json`.
+
+## Privacy
+
+Pulse does **not** record or analyse your audio. It asks Windows for one number, the current peak volume of your default speakers (the Windows audio meter, `IAudioMeterInformation`), and turns the ups and downs of that number into beats. It never reads the sound itself and never opens a microphone. There is no network code in the app. See [`internal/overlay/audio_windows.go`](internal/overlay/audio_windows.go) and [`internal/beat/detector.go`](internal/beat/detector.go).
+
+## Honest limits
+
+- **Not a real spectrum analyser.** Because only the loudness is read, the 32 bands are a motion model shaped by loudness and beats (bass bands kick on the beat, high bands flutter). They look like a visualizer but do not show the actual frequencies of the song. Tools such as cava do real FFT analysis; Pulse trades that for no audio capture, no permissions and tiny CPU use.
+- Beat detection works best on music with a clear pulse. Dense or irregular music can give half or double tempo or missed beats.
+- Unit tests cover every theme in every mode, silence, bad input and the stage. CI runs the real overlay on a Windows runner and uploads a screenshot. The runner has no speakers, so live audio and several-monitor behaviour are not tested by CI. If something is off on your machine, please open an issue.
+- The pictures in this README are drawn by the same renderer the app uses, not screen captures.
+
+## Filming (9:16)
+
+Open **Portrait filming stage** in the tray menu. Pick deep blue, black, green-screen or transparent, then capture the 360x640 window with your own screen recorder. Optional captions (LOCKED IN, DROP, STANDBY) and a combo counter of detected beats. Pulse does not record or upload video.
+
+## Build it yourself
+
+You need [Go](https://go.dev/dl/) 1.26.6 or newer.
+
+```
+go test ./internal/...
+sh build.sh          # Linux, macOS, Git Bash
+./build.ps1          # Windows PowerShell
+```
+
+The result is `dist/LumioPulse-1.0.0-windows-amd64.zip`. Pure Go, no cgo.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Code and art are original; see [NOTICE.md](NOTICE.md). The beat finder and window shell are reused from the author's own Lumio BeatPet.
