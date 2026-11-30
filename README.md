@@ -14,6 +14,8 @@
 <p align="center">
   <a href="../../releases/latest"><b>Download for Windows</b></a>
   &nbsp;|&nbsp;
+  <a href="#install-and-uninstall">Install</a>
+  &nbsp;|&nbsp;
   <a href="#use-it">Use it</a>
   &nbsp;|&nbsp;
   <a href="#build-it-yourself">Build it yourself</a>
@@ -22,6 +24,15 @@
 ---
 
 <p align="center"><img src="assets/themes.png" alt="Every theme in every mode" width="720"></p>
+
+## Install and uninstall
+
+1. Open [Releases](../../releases/latest) and download the ZIP for your PC: `amd64` for most Windows PCs, `arm64` for Windows on ARM.
+2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\LumioPulse-1.1.0-windows-amd64.zip -Algorithm SHA256`.
+3. Extract the ZIP and run `lumio-pulse.exe`. No installer, login or internet needed.
+4. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
+
+To uninstall: choose **Quit** in the tray menu, then delete the extracted folder. If you turned on **Start with Windows**, switch it off in the menu first (it writes a `LumioPulse` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). To remove saved settings too, delete `%AppData%\Lumio\Pulse`.
 
 ## What it does
 
