@@ -21,11 +21,15 @@ const (
 	Matrix
 	Ember
 	Ice
+	Phonk
+	Vapor
+	Toxic
+	Gold
 	NumKinds
 )
 
 // Names are the menu labels.
-var Names = [NumKinds]string{"Neon", "Aura", "Void", "Glitch", "Synthwave", "Matrix", "Ember", "Ice"}
+var Names = [NumKinds]string{"Neon", "Aura", "Void", "Glitch", "Synthwave", "Matrix", "Ember", "Ice", "Phonk", "Vapor", "Toxic", "Gold"}
 
 // Style is a drawing mode.
 type Style int
@@ -35,12 +39,14 @@ const (
 	Mirror
 	Radial
 	Wave
+	Rings
+	Dots
 	NumStyles
 	Auto Style = -1 // change mode every 16 beats
 )
 
 // StyleNames are the menu labels.
-var StyleNames = [NumStyles]string{"Bars", "Mirror", "Radial", "Wave"}
+var StyleNames = [NumStyles]string{"Bars", "Mirror", "Radial", "Wave", "Rings", "Dots"}
 
 // NBars is the number of bands every panel draws.
 const NBars = 32
@@ -52,6 +58,7 @@ type Panel struct {
 	Bars  [NBars]float64 // 0..1
 	Pulse float64        // 1 on the beat, decays
 	Level float64
+	Phase float64 // 0..1 position inside the current beat
 }
 
 // Scene is a full frame.
@@ -209,7 +216,7 @@ func (m *Model) Scene() Scene {
 		if m.Style == Auto {
 			s = Style((int(st) + i) % int(NumStyles))
 		}
-		sc.Panels = append(sc.Panels, Panel{Kind: k, Style: s, Bars: m.bars, Pulse: math.Min(1, m.kick), Level: m.energy})
+		sc.Panels = append(sc.Panels, Panel{Kind: k, Style: s, Bars: m.bars, Pulse: math.Min(1, m.kick), Level: m.energy, Phase: m.phase})
 	}
 	return sc
 }

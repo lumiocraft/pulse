@@ -217,7 +217,7 @@ const (
 	idResetPos   = 8
 	idLock       = 6
 	idKindBase   = 20
-	idCrewBase   = 30
+	idCrewBase   = 100
 	idStyleBase  = 40 // 40 = auto, 41.. = fixed dances
 	wsExTransp   = 0x20
 	gwlExStyle   = -20

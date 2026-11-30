@@ -6,7 +6,7 @@
 
 <p align="center">
   A small, dark, glowing audio visualizer for your Windows desktop.<br>
-  Eight themes, four modes, one to three panels. Light on CPU, no account, no network. Windows 10 and 11. Free and open source (MIT).
+  Twelve themes, six modes, one to three panels. Light on CPU, no account, no network. Windows 10 and 11. Free and open source (MIT).
 </p>
 
 <p align="center">
@@ -24,8 +24,8 @@
 ## What it does
 
 - Play any music or video audio. A transparent, always-on-top panel reacts on the beat.
-- **Themes:** Neon, Aura, Void (pure black and white), Glitch (slices on the drop), Synthwave, Matrix, Ember, Ice.
-- **Modes:** Bars, Mirror, Radial, Wave, or "Surprise me" (changes every 16 beats).
+- **Themes:** Neon, Aura, Void (pure black and white), Glitch (slices on the drop), Synthwave, Matrix, Ember, Ice, Phonk (black and red), Vapor, Toxic, Gold.
+- **Modes:** Bars, Mirror, Radial, Wave, Rings (a ring leaves the centre on every beat), Dots (LED grid), or "Surprise me" (changes every 16 beats).
 - One, two or three panels side by side, each in a different theme.
 - Hides itself in full-screen games and videos, click-through option, drag it anywhere, remembers its place.
 - Silence dims it. It never covers what you are watching when you do not want it to.
@@ -68,7 +68,7 @@ sh build.sh          # Linux, macOS, Git Bash
 ./build.ps1          # Windows PowerShell
 ```
 
-The result is `dist/LumioPulse-1.0.0-windows-amd64.zip`. Pure Go, no cgo.
+The result is `dist/LumioPulse-1.1.0-windows-amd64.zip`. Pure Go, no cgo.
 
 ## License
 

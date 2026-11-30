@@ -28,6 +28,10 @@ var themes = [NumKinds]theme{
 	Matrix:    {rgb(0x00, 0x7a, 0x2e), rgb(0x7a, 0xff, 0x9c), rgb(0x00, 0x08, 0x02), rgb(0x00, 0xff, 0x66)},
 	Ember:     {rgb(0xb3, 0x12, 0x00), rgb(0xff, 0xd1, 0x4d), rgb(0x10, 0x04, 0x02), rgb(0xff, 0x5a, 0x1f)},
 	Ice:       {rgb(0x2a, 0x7b, 0xff), rgb(0xd6, 0xf6, 0xff), rgb(0x04, 0x0c, 0x1a), rgb(0x7a, 0xe7, 0xff)},
+	Phonk:     {rgb(0x6b, 0x00, 0x10), rgb(0xff, 0x2a, 0x2a), rgb(0x05, 0x00, 0x00), rgb(0xff, 0x2a, 0x2a)},
+	Vapor:     {rgb(0x5a, 0xd8, 0xff), rgb(0xff, 0x8a, 0xe6), rgb(0x1a, 0x0b, 0x33), rgb(0xc7, 0x9b, 0xff)},
+	Toxic:     {rgb(0x2a, 0x9d, 0x00), rgb(0xcc, 0xff, 0x00), rgb(0x03, 0x0a, 0x00), rgb(0xa0, 0xff, 0x00)},
+	Gold:      {rgb(0x8a, 0x5a, 0x00), rgb(0xff, 0xe0, 0x7a), rgb(0x0a, 0x08, 0x02), rgb(0xff, 0xc2, 0x2e)},
 }
 
 // Renderer draws scenes. It reuses one image, so the result is only valid until the next Render.
@@ -167,7 +171,7 @@ func (r *Renderer) panel(p Panel, ox float64, sc Scene) {
 		r.synthBackdrop(ox, w, h, th, p, sc.T, dim)
 	case Matrix:
 		r.matrixRain(ox, w, h, th, p, sc.T, dim)
-	case Neon, Ice, Ember:
+	case Neon, Ice, Ember, Phonk, Gold, Toxic, Vapor:
 		r.glow(cx, h, h*1.1, th.accent, (0.10+0.22*p.Level)*dim)
 	}
 	switch p.Style {
@@ -177,6 +181,10 @@ func (r *Renderer) panel(p Panel, ox float64, sc Scene) {
 		r.drawRadial(p, cx, cy, h, th, dim)
 	case Wave:
 		r.drawWave(p, ox, w, h, th, sc.T, dim)
+	case Rings:
+		r.drawRings(p, cx, cy, w, h, th, dim)
+	case Dots:
+		r.drawDots(p, ox, w, h, th, dim)
 	default:
 		r.drawBars(p, ox, w, h, th, dim, false)
 	}
@@ -300,6 +308,51 @@ func (r *Renderer) glitchSlices(ox, w, h, t, pulse float64) {
 					continue
 				}
 				copy(r.img.Pix[src+x*4:src+x*4+4], row[sx*4:sx*4+4])
+			}
+		}
+	}
+}
+
+// drawRings sends glowing rings outward on every beat.
+func (r *Renderer) drawRings(p Panel, cx, cy, w, h float64, th theme, dim float64) {
+	s := r.Scale
+	maxR := h * 0.46
+	for k := 0; k < 4; k++ {
+		f := math.Mod(p.Phase+float64(k)/4, 1)
+		rad := (0.12 + 0.88*f) * maxR
+		a := (1 - f) * (0.35 + 0.65*p.Level) * dim
+		col := mix(th.hi, th.lo, f)
+		steps := int(2 * math.Pi * rad / (1.2 * s))
+		if steps < 24 {
+			steps = 24
+		}
+		for i := 0; i < steps; i++ {
+			an := float64(i) / float64(steps) * 2 * math.Pi
+			x, y := cx+math.Cos(an)*rad*1.6, cy+math.Sin(an)*rad
+			r.line(x, y, x, y, (0.9+1.6*p.Pulse*(1-f))*s, col, a)
+		}
+	}
+	r.glow(cx, cy, maxR*0.5, th.hi, (0.25+0.55*p.Pulse)*dim)
+}
+
+// drawDots lights a grid of round LEDs, one column per pair of bands.
+func (r *Renderer) drawDots(p Panel, ox, w, h float64, th theme, dim float64) {
+	s := r.Scale
+	cols, rows := NBars/2, 7
+	gx := (w - 24*s) / float64(cols)
+	gy := (h - 28*s) / float64(rows)
+	for c := 0; c < cols; c++ {
+		v := (p.Bars[c*2] + p.Bars[c*2+1]) / 2
+		lit := int(v*float64(rows) + 0.5)
+		for k := 0; k < rows; k++ {
+			x := ox + 12*s + (float64(c)+0.5)*gx
+			y := h - 14*s - (float64(k)+0.5)*gy
+			if k < lit {
+				col := mix(th.lo, th.hi, float64(k)/float64(rows-1))
+				r.glow(x, y, gx*0.75, col, 0.35*dim)
+				r.line(x, y, x, y, gx*0.28, col, dim)
+			} else {
+				r.line(x, y, x, y, gx*0.12, th.accent, 0.18*dim)
 			}
 		}
 	}

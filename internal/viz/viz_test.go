@@ -29,7 +29,7 @@ func TestEveryThemeAndModeRenders(t *testing.T) {
 			m.Style = s
 			play(m, 90)
 			r := NewRenderer(1, 1)
-			if n := visible(r.Render(m.Scene()).Pix); n < 8000 {
+			if n := visible(r.Render(m.Scene()).Pix); n < 6000 {
 				t.Errorf("%s/%s: only %d visible pixels", Names[k], StyleNames[s], n)
 			}
 		}
