@@ -236,7 +236,7 @@ type Config struct {
 	Style      int  // 0 = change dance automatically, 1.. = one fixed dance
 	KeepInGame bool // true = do NOT hide in full-screen apps
 	Gain       int  // 0 normal, 1 gentle, 2 boosted, 3 extra
-	Calm       bool // reduced motion, no confetti or glow
+	Calm       bool // reduced motion, no confetti
 	NoConfetti bool
 	Demo       bool // animate to an internal synthetic beat, without reading audio
 	Lock       bool // click-through: panels ignore the mouse
@@ -796,7 +796,7 @@ func (a *app) showMenu() {
 	add(menu, mfSeparator, 0, "")
 	add(menu, chk(a.paused), idPause, "Pause (stop listening)")
 	add(menu, chk(a.cfg.Demo), idDemo, "Demo mode (no audio device needed)")
-	add(menu, chk(a.cfg.Calm), idCalm, "Reduced motion (no jumping, glow or confetti)")
+	add(menu, chk(a.cfg.Calm), idCalm, "Reduced motion (no jumping or confetti)")
 	sub("Theme", func(m uintptr) {
 		for k := 0; k < int(viz.NumKinds); k++ {
 			add(m, chk(a.cfg.Kind == k), uintptr(idKindBase+k), viz.Names[k])
@@ -814,7 +814,7 @@ func (a *app) showMenu() {
 		}
 	})
 	sub("Portrait filming stage (9:16)", func(m uintptr) {
-		for i, n := range []string{"Off, desktop overlay", "Deep blue background", "Black background", "Green screen", "Transparent"} {
+		for i, n := range []string{"Off, desktop overlay", "Warm charcoal background", "Black background", "Green screen", "Transparent"} {
 			add(m, chk(a.cfg.Stage == i), uintptr(idStageBase+i), n)
 		}
 		add(m, chk(!a.cfg.NoCaptions), idCaptions, "Beat captions and combo counter")

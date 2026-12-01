@@ -20,18 +20,18 @@ type theme struct {
 func rgb(r, g, b uint8) color.RGBA { return color.RGBA{r, g, b, 255} }
 
 var themes = [NumKinds]theme{
-	Neon:      {rgb(0x00, 0xe5, 0xff), rgb(0xff, 0x2d, 0xd2), rgb(0x0a, 0x0a, 0x14), rgb(0x7c, 0x4d, 0xff)},
-	Aura:      {rgb(0x7c, 0x4d, 0xff), rgb(0xff, 0xd1, 0x66), rgb(0x08, 0x06, 0x12), rgb(0xb3, 0x88, 0xff)},
-	Void:      {rgb(0x66, 0x66, 0x70), rgb(0xff, 0xff, 0xff), rgb(0x00, 0x00, 0x00), rgb(0xff, 0xff, 0xff)},
-	Glitch:    {rgb(0xff, 0x1f, 0x4b), rgb(0x00, 0xff, 0xd5), rgb(0x0b, 0x0b, 0x0f), rgb(0xff, 0x1f, 0x4b)},
-	Synthwave: {rgb(0xff, 0x3d, 0x9a), rgb(0xff, 0xb3, 0x47), rgb(0x14, 0x07, 0x2b), rgb(0x2d, 0xe2, 0xe6)},
-	Matrix:    {rgb(0x00, 0x7a, 0x2e), rgb(0x7a, 0xff, 0x9c), rgb(0x00, 0x08, 0x02), rgb(0x00, 0xff, 0x66)},
-	Ember:     {rgb(0xb3, 0x12, 0x00), rgb(0xff, 0xd1, 0x4d), rgb(0x10, 0x04, 0x02), rgb(0xff, 0x5a, 0x1f)},
-	Ice:       {rgb(0x2a, 0x7b, 0xff), rgb(0xd6, 0xf6, 0xff), rgb(0x04, 0x0c, 0x1a), rgb(0x7a, 0xe7, 0xff)},
-	Phonk:     {rgb(0x6b, 0x00, 0x10), rgb(0xff, 0x2a, 0x2a), rgb(0x05, 0x00, 0x00), rgb(0xff, 0x2a, 0x2a)},
-	Vapor:     {rgb(0x5a, 0xd8, 0xff), rgb(0xff, 0x8a, 0xe6), rgb(0x1a, 0x0b, 0x33), rgb(0xc7, 0x9b, 0xff)},
-	Toxic:     {rgb(0x2a, 0x9d, 0x00), rgb(0xcc, 0xff, 0x00), rgb(0x03, 0x0a, 0x00), rgb(0xa0, 0xff, 0x00)},
-	Gold:      {rgb(0x8a, 0x5a, 0x00), rgb(0xff, 0xe0, 0x7a), rgb(0x0a, 0x08, 0x02), rgb(0xff, 0xc2, 0x2e)},
+	Flame:  {rgb(0xb8, 0x3a, 0x12), rgb(0xff, 0x8a, 0x3d), rgb(0x1c, 0x1b, 0x19), rgb(0xe8, 0x74, 0x3b)},
+	Honey:  {rgb(0xa6, 0x6a, 0x00), rgb(0xff, 0xd1, 0x66), rgb(0x1c, 0x1b, 0x19), rgb(0xe6, 0xa5, 0x32)},
+	Void:   {rgb(0x66, 0x66, 0x66), rgb(0xff, 0xff, 0xff), rgb(0x00, 0x00, 0x00), rgb(0xff, 0xff, 0xff)},
+	Cut:    {rgb(0xd6, 0x28, 0x39), rgb(0xf4, 0xef, 0xe6), rgb(0x1c, 0x1b, 0x19), rgb(0xd6, 0x28, 0x39)},
+	Sunset: {rgb(0xe5, 0x48, 0x6b), rgb(0xff, 0xb3, 0x47), rgb(0x22, 0x1a, 0x18), rgb(0xe8, 0x74, 0x3b)},
+	Fern:   {rgb(0x2f, 0x6b, 0x2a), rgb(0x9c, 0xd0, 0x6a), rgb(0x16, 0x1a, 0x14), rgb(0x8d, 0xb2, 0x55)},
+	Coal:   {rgb(0xb3, 0x12, 0x00), rgb(0xff, 0xd1, 0x4d), rgb(0x1a, 0x14, 0x12), rgb(0xff, 0x5a, 0x1f)},
+	Sand:   {rgb(0x8f, 0x7d, 0x5a), rgb(0xf2, 0xe6, 0xc9), rgb(0x1c, 0x1b, 0x19), rgb(0xd9, 0xc9, 0xa8)},
+	Phonk:  {rgb(0x6b, 0x00, 0x10), rgb(0xff, 0x2a, 0x2a), rgb(0x0a, 0x08, 0x08), rgb(0xff, 0x2a, 0x2a)},
+	Rose:   {rgb(0xb0, 0x44, 0x62), rgb(0xf7, 0xa8, 0xb8), rgb(0x1f, 0x1a, 0x1b), rgb(0xe5, 0x78, 0x8f)},
+	Lime:   {rgb(0x5c, 0x8a, 0x1e), rgb(0xd4, 0xe1, 0x57), rgb(0x16, 0x19, 0x12), rgb(0xb5, 0xd0, 0x3a)},
+	Gold:   {rgb(0x8a, 0x5a, 0x00), rgb(0xff, 0xe0, 0x7a), rgb(0x1c, 0x1b, 0x19), rgb(0xff, 0xc2, 0x2e)},
 }
 
 // Renderer draws scenes. It reuses one image, so the result is only valid until the next Render.
@@ -94,19 +94,19 @@ func (r *Renderer) rect(x0, y0, x1, y1 float64, c color.RGBA, a float64) {
 	}
 }
 
-// glow paints a soft round light.
-func (r *Renderer) glow(cx, cy, rad float64, c color.RGBA, a float64) {
-	for y := int(cy - rad); y <= int(cy+rad); y++ {
-		for x := int(cx - rad); x <= int(cx+rad); x++ {
-			d := math.Hypot(float64(x)-cx, float64(y)-cy) / rad
-			if d < 1 {
-				r.blend(x, y, c, a*(1-d)*(1-d))
+// disc paints a flat, hard-edged circle (one pixel of anti-aliasing).
+func (r *Renderer) disc(cx, cy, rad float64, c color.RGBA, a float64) {
+	for y := int(cy - rad - 1); y <= int(cy+rad+1); y++ {
+		for x := int(cx - rad - 1); x <= int(cx+rad+1); x++ {
+			d := math.Hypot(float64(x)-cx, float64(y)-cy)
+			if d <= rad+0.5 {
+				r.blend(x, y, c, a*math.Min(1, rad+0.5-d))
 			}
 		}
 	}
 }
 
-// line stamps soft dots along a segment (design units already scaled to pixels).
+// line draws a segment as hard-edged round dots (design units already scaled to pixels).
 func (r *Renderer) line(x0, y0, x1, y1, w float64, c color.RGBA, a float64) {
 	n := int(math.Max(1, math.Hypot(x1-x0, y1-y0)/(w*0.5+0.5)))
 	for i := 0; i <= n; i++ {
@@ -160,19 +160,14 @@ func (r *Renderer) panel(p Panel, ox float64, sc Scene) {
 	s := r.Scale
 	w, h := PanelW*s, PanelH*s
 	dim := 1 - 0.65*sc.Zs
-	r.roundedBG(ox, w, h, th, 0.82, p.Pulse*dim)
+	r.roundedBG(ox, w, h, th, 1, p.Pulse*dim)
 	cx, cy := ox+w/2, h/2
-	// backdrops
+	// backdrops: flat shapes only
 	switch p.Kind {
-	case Aura:
-		r.glow(cx, cy, h*0.95, th.lo, (0.18+0.35*p.Level+0.3*p.Pulse)*dim)
-		r.glow(cx, cy, h*0.55, th.hi, (0.08+0.25*p.Pulse)*dim)
-	case Synthwave:
+	case Sunset:
 		r.synthBackdrop(ox, w, h, th, p, sc.T, dim)
-	case Matrix:
+	case Fern:
 		r.matrixRain(ox, w, h, th, p, sc.T, dim)
-	case Neon, Ice, Ember, Phonk, Gold, Toxic, Vapor:
-		r.glow(cx, h, h*1.1, th.accent, (0.10+0.22*p.Level)*dim)
 	}
 	switch p.Style {
 	case Mirror:
@@ -188,7 +183,7 @@ func (r *Renderer) panel(p Panel, ox float64, sc Scene) {
 	default:
 		r.drawBars(p, ox, w, h, th, dim, false)
 	}
-	if p.Kind == Glitch && p.Pulse > 0.45 {
+	if p.Kind == Cut && p.Pulse > 0.45 {
 		r.glitchSlices(ox, w, h, sc.T, p.Pulse)
 	}
 }
@@ -211,9 +206,6 @@ func (r *Renderer) drawBars(p Panel, ox, w, h float64, th theme, dim float64, mi
 		col := mix(th.lo, th.hi, v)
 		if p.Kind == Void {
 			col = mix(th.lo, th.hi, 0.3+0.7*v)
-		}
-		for k := 3.0; k >= 1; k-- { // halo
-			r.rect(x0-k*s, base-bh-k*s, x1+k*s, base+0.5, col, 0.05*dim*(1+p.Pulse))
 		}
 		r.rect(x0, base-bh, x1, base, col, 0.95*dim)
 		r.rect(x0, base-bh, x1, base-bh+2*s, th.hi, dim)
@@ -243,7 +235,6 @@ func (r *Renderer) drawRadial(p Panel, cx, cy, h float64, th theme, dim float64)
 		a := float64(k) / 56 * 2 * math.Pi
 		r.blend(int(cx+math.Cos(a)*r0), int(cy+math.Sin(a)*r0), th.accent, 0.8*dim)
 	}
-	r.glow(cx, cy, r0*1.1, th.accent, (0.2+0.5*p.Pulse)*dim)
 }
 
 func (r *Renderer) drawWave(p Panel, ox, w, h float64, th theme, t, dim float64) {
@@ -257,7 +248,6 @@ func (r *Renderer) drawWave(p Panel, ox, w, h float64, th theme, t, dim float64)
 		y := cy + sg*p.Bars[i]*amp
 		if i > 0 {
 			col := mix(th.lo, th.hi, p.Bars[i])
-			r.line(px, py, x, y, 2.2*s, col, 0.25*dim)
 			r.line(px, py, x, y, 1.1*s, col, 0.95*dim)
 		}
 		px, py = x, y
@@ -266,13 +256,25 @@ func (r *Renderer) drawWave(p Panel, ox, w, h float64, th theme, t, dim float64)
 
 func (r *Renderer) synthBackdrop(ox, w, h float64, th theme, p Panel, t, dim float64) {
 	hor := h * 0.62
-	r.glow(ox+w/2, hor-8*r.Scale, h*0.5, th.hi, (0.35+0.3*p.Pulse)*dim)
+	r.sun(ox+w/2, hor, h*(0.2+0.04*p.Pulse), th.hi, dim)
 	for k := 0; k < 7; k++ {
 		f := math.Mod(float64(k)/7+t*0.25, 1)
 		y := hor + (h-hor)*f*f
-		r.rect(ox+8*r.Scale, y, ox+w-8*r.Scale, y+1, th.accent, 0.5*f*dim)
+		r.rect(ox+8*r.Scale, y, ox+w-8*r.Scale, y+1, th.accent, 0.8*dim)
 	}
 	r.rect(ox+8*r.Scale, hor, ox+w-8*r.Scale, hor+1.5, th.accent, 0.8*dim)
+}
+
+// sun is a flat half disc sitting on the horizon line.
+func (r *Renderer) sun(cx, hor, rad float64, c color.RGBA, a float64) {
+	for y := int(hor - rad - 1); y < int(hor); y++ {
+		for x := int(cx - rad - 1); x <= int(cx+rad+1); x++ {
+			d := math.Hypot(float64(x)-cx, float64(y)-hor)
+			if d <= rad+0.5 {
+				r.blend(x, y, c, a*math.Min(1, rad+0.5-d))
+			}
+		}
+	}
 }
 
 func (r *Renderer) matrixRain(ox, w, h float64, th theme, p Panel, t, dim float64) {
@@ -282,8 +284,12 @@ func (r *Renderer) matrixRain(ox, w, h float64, th theme, p Panel, t, dim float6
 		sp := 18 + 30*float64((c*37)%11)/11 + 60*p.Level
 		y := math.Mod(t*sp*s+float64(c*53%97)*s, h+40*s) - 20*s
 		x := ox + (float64(c)+0.5)*9*s
-		for k := 0; k < 8; k++ {
-			r.rect(x, y-float64(k)*5*s, x+2*s, y-float64(k)*5*s+3*s, th.hi, (0.45-float64(k)*0.05)*dim)
+		for k := 0; k < 6; k++ {
+			col := th.lo
+			if k == 0 {
+				col = th.hi
+			}
+			r.rect(x, y-float64(k)*5*s, x+2*s, y-float64(k)*5*s+3*s, col, dim)
 		}
 	}
 }
@@ -313,14 +319,14 @@ func (r *Renderer) glitchSlices(ox, w, h, t, pulse float64) {
 	}
 }
 
-// drawRings sends glowing rings outward on every beat.
+// drawRings sends solid rings outward on every beat.
 func (r *Renderer) drawRings(p Panel, cx, cy, w, h float64, th theme, dim float64) {
 	s := r.Scale
 	maxR := h * 0.46
 	for k := 0; k < 4; k++ {
 		f := math.Mod(p.Phase+float64(k)/4, 1)
 		rad := (0.12 + 0.88*f) * maxR
-		a := (1 - f) * (0.35 + 0.65*p.Level) * dim
+		a := dim
 		col := mix(th.hi, th.lo, f)
 		steps := int(2 * math.Pi * rad / (1.2 * s))
 		if steps < 24 {
@@ -329,10 +335,10 @@ func (r *Renderer) drawRings(p Panel, cx, cy, w, h float64, th theme, dim float6
 		for i := 0; i < steps; i++ {
 			an := float64(i) / float64(steps) * 2 * math.Pi
 			x, y := cx+math.Cos(an)*rad*1.6, cy+math.Sin(an)*rad
-			r.line(x, y, x, y, (0.9+1.6*p.Pulse*(1-f))*s, col, a)
+			r.line(x, y, x, y, (0.5+1.8*(1-f))*s, col, a)
 		}
 	}
-	r.glow(cx, cy, maxR*0.5, th.hi, (0.25+0.55*p.Pulse)*dim)
+	r.disc(cx, cy, maxR*(0.06+0.08*p.Pulse), th.hi, dim)
 }
 
 // drawDots lights a grid of round LEDs, one column per pair of bands.
@@ -349,10 +355,9 @@ func (r *Renderer) drawDots(p Panel, ox, w, h float64, th theme, dim float64) {
 			y := h - 14*s - (float64(k)+0.5)*gy
 			if k < lit {
 				col := mix(th.lo, th.hi, float64(k)/float64(rows-1))
-				r.glow(x, y, gx*0.75, col, 0.35*dim)
 				r.line(x, y, x, y, gx*0.28, col, dim)
 			} else {
-				r.line(x, y, x, y, gx*0.12, th.accent, 0.18*dim)
+				r.line(x, y, x, y, gx*0.12, th.accent, 0.35*dim)
 			}
 		}
 	}

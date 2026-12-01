@@ -18,8 +18,8 @@ func NewStageRenderer(n int, mode int, captions bool) *Renderer {
 }
 
 func (r *Renderer) stageRender(sc Scene) *image.RGBA {
-	bg := color.RGBA{6, 6, 12, 255}
-	ink := color.RGBA{235, 240, 255, 255}
+	bg := color.RGBA{0x1c, 0x1b, 0x19, 255}
+	ink := color.RGBA{0xf4, 0xef, 0xe6, 255}
 	switch r.Stage {
 	case 2:
 		bg = color.RGBA{0, 0, 0, 255}
@@ -44,7 +44,7 @@ func (r *Renderer) stageRender(sc Scene) *image.RGBA {
 		y = 85
 	}
 	for i := 0; i < n; i++ {
-		one := Scene{Panels: sc.Panels[i : i+1], Glow: sc.Glow, Col: sc.Col, Zs: sc.Zs, T: sc.T}
+		one := Scene{Panels: sc.Panels[i : i+1], Beat: sc.Beat, Col: sc.Col, Zs: sc.Zs, T: sc.T}
 		src := inner.Render(one)
 		off := image.Pt((360-src.Bounds().Dx())/2, y)
 		draw.Draw(r.img, src.Bounds().Add(off), src, image.Point{}, draw.Over)
@@ -52,7 +52,7 @@ func (r *Renderer) stageRender(sc Scene) *image.RGBA {
 	}
 	if r.Captions {
 		label := "LOCKED IN"
-		if sc.Glow > .6 {
+		if sc.Beat > .6 {
 			label = "DROP"
 		}
 		if sc.Zs > .6 {
@@ -61,7 +61,7 @@ func (r *Renderer) stageRender(sc Scene) *image.RGBA {
 		stageText(r.img, label, 30, 5, ink)
 		stageText(r.img, fmt.Sprintf("COMBO %d", r.Combo), 596, 3, ink)
 	}
-	w := int(260 * sc.Glow)
+	w := int(260 * sc.Beat)
 	if w < 2 {
 		w = 2
 	}

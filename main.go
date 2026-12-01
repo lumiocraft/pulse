@@ -1,4 +1,4 @@
-// Lumio Pulse: dark, glowing audio visualizer themes for your desktop.
+// Lumio Pulse: flat, warm audio visualizer themes for your desktop.
 package main
 
 import (
@@ -13,7 +13,7 @@ import (
 	"github.com/lumiocraft/lumio-pulse/internal/viz"
 )
 
-var version = "1.1.0"
+var version = "1.1.1"
 
 func main() {
 	var (
@@ -32,9 +32,9 @@ func main() {
 		if s <= 0 {
 			s = 0.8
 		}
-		bg := color.RGBA{0x05, 0x05, 0x0a, 0xff}
+		bg := color.RGBA{0x1c, 0x1b, 0x19, 0xff}
 		var frames []*image.RGBA
-		for i, k := range [][]viz.Kind{{viz.Neon}, {viz.Aura, viz.Void}, {viz.Glitch, viz.Synthwave, viz.Matrix}} {
+		for i, k := range [][]viz.Kind{{viz.Flame}, {viz.Honey, viz.Void}, {viz.Cut, viz.Sunset, viz.Fern}} {
 			_ = i
 			frames = append(frames, viz.DemoFrames(s, 124, 3.2, bg, k...)...)
 		}
@@ -76,26 +76,36 @@ func pad(fr []*image.RGBA, bg color.RGBA) []*image.RGBA {
 }
 
 func writeSheet(path string) error {
-	bg := color.RGBA{0x05, 0x05, 0x0a, 0xff}
-	r := viz.NewRenderer(int(viz.NumKinds), 0.75)
-	var kinds []viz.Kind
-	for k := viz.Kind(0); k < viz.NumKinds; k++ {
-		kinds = append(kinds, k)
+	bg := color.RGBA{0x1c, 0x1b, 0x19, 0xff}
+	half := int(viz.NumKinds) / 2
+	var rows []*image.RGBA
+	for row := 0; row < 2; row++ {
+		r := viz.NewRenderer(half, 0.75)
+		var kinds []viz.Kind
+		for k := viz.Kind(row * half); k < viz.Kind((row+1)*half); k++ {
+			kinds = append(kinds, k)
+		}
+		m := viz.NewModel(5, kinds...)
+		m.Style = viz.Bars
+		for i := 0; i < 40; i++ {
+			m.Update(1.0/30, beatOut(i))
+		}
+		img := image.NewRGBA(image.Rect(0, 0, r.W, r.H))
+		draw.Draw(img, img.Bounds(), &image.Uniform{bg}, image.Point{}, draw.Src)
+		draw.Draw(img, img.Bounds(), r.Render(m.Scene()), image.Point{}, draw.Over)
+		rows = append(rows, img)
 	}
-	m := viz.NewModel(5, kinds...)
-	m.Style = viz.Bars
-	for i := 0; i < 40; i++ {
-		m.Update(1.0/30, beatOut(i))
-	}
-	img := image.NewRGBA(image.Rect(0, 0, r.W, r.H))
-	draw.Draw(img, img.Bounds(), &image.Uniform{bg}, image.Point{}, draw.Src)
-	draw.Draw(img, img.Bounds(), r.Render(m.Scene()), image.Point{}, draw.Over)
+	w, h := rows[0].Bounds().Dx(), rows[0].Bounds().Dy()
+	out := image.NewRGBA(image.Rect(0, 0, w, h*2+8))
+	draw.Draw(out, out.Bounds(), &image.Uniform{bg}, image.Point{}, draw.Src)
+	draw.Draw(out, image.Rect(0, 0, w, h), rows[0], image.Point{}, draw.Src)
+	draw.Draw(out, image.Rect(0, h+8, w, 2*h+8), rows[1], image.Point{}, draw.Src)
 	f, err := os.Create(path)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-	return png.Encode(f, img)
+	return png.Encode(f, out)
 }
 
 func check(err error) {

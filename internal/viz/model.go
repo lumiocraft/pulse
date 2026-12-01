@@ -13,23 +13,23 @@ import (
 type Kind int
 
 const (
-	Neon Kind = iota
-	Aura
+	Flame Kind = iota
+	Honey
 	Void
-	Glitch
-	Synthwave
-	Matrix
-	Ember
-	Ice
+	Cut
+	Sunset
+	Fern
+	Coal
+	Sand
 	Phonk
-	Vapor
-	Toxic
+	Rose
+	Lime
 	Gold
 	NumKinds
 )
 
 // Names are the menu labels.
-var Names = [NumKinds]string{"Neon", "Aura", "Void", "Glitch", "Synthwave", "Matrix", "Ember", "Ice", "Phonk", "Vapor", "Toxic", "Gold"}
+var Names = [NumKinds]string{"Flame", "Honey", "Void", "Cut", "Sunset", "Fern", "Coal", "Sand", "Phonk", "Rose", "Lime", "Gold"}
 
 // Style is a drawing mode.
 type Style int
@@ -64,7 +64,7 @@ type Panel struct {
 // Scene is a full frame.
 type Scene struct {
 	Panels []Panel
-	Glow   float64
+	Beat   float64
 	Col    int
 	Zs     float64 // 0..1, how idle the visualizer is (renders dim)
 	T      float64
@@ -82,7 +82,7 @@ type Model struct {
 	bpm     float64
 	beats   int
 	energy  float64
-	glow    float64
+	flash   float64
 	t       float64
 	silence float64
 	idle    float64
@@ -91,7 +91,7 @@ type Model struct {
 	kick    float64
 }
 
-// NewModel starts a model with the given themes (default Neon).
+// NewModel starts a model with the given themes (default Flame).
 func NewModel(seed int64, kinds ...Kind) *Model {
 	m := &Model{rng: rand.New(rand.NewSource(seed)), Style: Auto, bpm: 120}
 	m.Kinds = validKinds(kinds)
@@ -105,10 +105,10 @@ func NewModel(seed int64, kinds ...Kind) *Model {
 func (m *Model) SetCrew(kinds ...Kind) { m.Kinds = validKinds(kinds) }
 
 // Pet gives the panel a manual kick (click on it).
-func (m *Model) Pet() { m.kick = 1; m.glow = 1 }
+func (m *Model) Pet() { m.kick = 1; m.flash = 1 }
 
 // Busy reports whether a fast frame rate is useful.
-func (m *Model) Busy() bool { return m.energy > 0.02 || m.glow > 0.02 || m.kick > 0.02 || m.idle < 1 }
+func (m *Model) Busy() bool { return m.energy > 0.02 || m.flash > 0.02 || m.kick > 0.02 || m.idle < 1 }
 
 // Asleep reports a long silence.
 func (m *Model) Asleep() bool { return m.idle >= 1 }
@@ -154,7 +154,7 @@ func (m *Model) Update(dt float64, in beat.Output) {
 			err--
 		}
 		m.phase -= err * 0.75
-		m.glow = 1
+		m.flash = 1
 		m.kick = 1
 		if in.Strong {
 			m.kick = 1.4
@@ -173,7 +173,7 @@ func (m *Model) Update(dt float64, in beat.Output) {
 	for m.phase < 0 {
 		m.phase++
 	}
-	m.glow = math.Max(0, m.glow-dt*3)
+	m.flash = math.Max(0, m.flash-dt*3)
 	m.kick = math.Max(0, m.kick-dt*4)
 	for i := range m.bars {
 		x := float64(i) / (NBars - 1)
@@ -206,7 +206,7 @@ func (m *Model) IntervalMS() int {
 
 // Scene builds the current frame.
 func (m *Model) Scene() Scene {
-	sc := Scene{Glow: m.glow * (0.3 + 0.7*m.energy), Col: m.beats, Zs: m.idle, T: m.t}
+	sc := Scene{Beat: m.flash * (0.3 + 0.7*m.energy), Col: m.beats, Zs: m.idle, T: m.t}
 	st := m.Style
 	if st == Auto {
 		st = m.cur
@@ -224,7 +224,7 @@ func (m *Model) Scene() Scene {
 // CalmScene removes flashing and fast movement (reduced-motion).
 func CalmScene(sc Scene) Scene {
 	sc.Panels = append([]Panel(nil), sc.Panels...)
-	sc.Glow = 0
+	sc.Beat = 0
 	for i := range sc.Panels {
 		p := &sc.Panels[i]
 		p.Pulse = 0
@@ -243,7 +243,7 @@ func validKinds(in []Kind) []Kind {
 		}
 	}
 	if len(out) == 0 {
-		out = []Kind{Neon}
+		out = []Kind{Flame}
 	}
 	if len(out) > 16 {
 		out = out[:16]

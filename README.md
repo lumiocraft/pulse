@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Pulse: dark glowing audio visualizer themes" width="640">
+  <img src="assets/demo.gif" alt="Lumio Pulse: flat warm audio visualizer themes" width="640">
 </p>
 
 <h1 align="center">Lumio Pulse</h1>
@@ -7,7 +7,7 @@
 <p align="center"><a href="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/lumiocraft/lumio-pulse/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-pulse?color=555555" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f.svg" alt="License: MIT"></a></p>
 
 <p align="center">
-  A small, dark, glowing audio visualizer for your Windows desktop.<br>
+  A small, flat, warm audio visualizer for your Windows desktop.<br>
   Twelve themes, six modes, one to three panels. Light on CPU, no account, no network. Windows 10 and 11. Free and open source (MIT).
 </p>
 
@@ -25,10 +25,14 @@
 
 <p align="center"><img src="assets/themes.png" alt="Every theme in every mode" width="720"></p>
 
+## Design
+
+Solid fills only: warm charcoal panels, one hue family per theme, hard edges. No gradients, glow, blur or fading halos. Default is Flame (orange), warm and energetic for something that moves with music.
+
 ## Install and uninstall
 
 1. Open [Releases](../../releases/latest) and download the ZIP for your PC: `amd64` for most Windows PCs, `arm64` for Windows on ARM.
-2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\LumioPulse-1.1.0-windows-amd64.zip -Algorithm SHA256`.
+2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\LumioPulse-1.1.1-windows-amd64.zip -Algorithm SHA256`.
 3. Extract the ZIP and run `lumio-pulse.exe`. No installer, login or internet needed.
 4. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
 
@@ -37,7 +41,7 @@ To uninstall: choose **Quit** in the tray menu, then delete the extracted folder
 ## What it does
 
 - Play any music or video audio. A transparent, always-on-top panel reacts on the beat.
-- **Themes:** Neon, Aura, Void (pure black and white), Glitch (slices on the drop), Synthwave, Matrix, Ember, Ice, Phonk (black and red), Vapor, Toxic, Gold.
+- **Themes:** Flame, Honey, Void (pure black and white), Cut (red and cream, slices on the drop), Sunset (flat sun and stripes), Fern (falling green dashes), Coal, Sand, Phonk (black and red), Rose, Lime, Gold.
 - **Modes:** Bars, Mirror, Radial, Wave, Rings (a ring leaves the centre on every beat), Dots (LED grid), or "Surprise me" (changes every 16 beats).
 - One, two or three panels side by side, each in a different theme.
 - Hides itself in full-screen games and videos, click-through option, drag it anywhere, remembers its place.
@@ -65,11 +69,11 @@ Pulse does **not** record or analyse your audio. It asks Windows for one number,
 - **Not a real spectrum analyser.** Because only the loudness is read, the 32 bands are a motion model shaped by loudness and beats (bass bands kick on the beat, high bands flutter). They look like a visualizer but do not show the actual frequencies of the song. Tools such as cava do real FFT analysis; Pulse trades that for no audio capture, no permissions and tiny CPU use.
 - Beat detection works best on music with a clear pulse. Dense or irregular music can give half or double tempo or missed beats.
 - Unit tests cover every theme in every mode, silence, bad input and the stage. CI runs the real overlay on a Windows runner and uploads a screenshot. The runner has no speakers, so live audio and several-monitor behaviour are not tested by CI. If something is off on your machine, please open an issue.
-- The pictures in this README are drawn by the same renderer the app uses, not screen captures.
+- The pictures in this README are drawn by the same renderer the app uses (`--export-sheet`, `--export-gif`), not screen captures.
 
 ## Filming (9:16)
 
-Open **Portrait filming stage** in the tray menu. Pick deep blue, black, green-screen or transparent, then capture the 360x640 window with your own screen recorder. Optional captions (LOCKED IN, DROP, STANDBY) and a combo counter of detected beats. Pulse does not record or upload video.
+Open **Portrait filming stage** in the tray menu. Pick warm charcoal, black, green-screen or transparent, then capture the 360x640 window with your own screen recorder. Optional captions (LOCKED IN, DROP, STANDBY) and a combo counter of detected beats. Pulse does not record or upload video.
 
 ## Build it yourself
 
@@ -81,7 +85,7 @@ sh build.sh          # Linux, macOS, Git Bash
 ./build.ps1          # Windows PowerShell
 ```
 
-The result is `dist/LumioPulse-1.1.0-windows-amd64.zip`. Pure Go, no cgo.
+The result is `dist/LumioPulse-1.1.1-windows-amd64.zip`. Pure Go, no cgo.
 
 ## License
 

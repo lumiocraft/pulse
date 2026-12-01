@@ -37,7 +37,7 @@ func TestEveryThemeAndModeRenders(t *testing.T) {
 }
 
 func TestSilenceIsDimAndBarsStayBounded(t *testing.T) {
-	m := NewModel(2, Neon)
+	m := NewModel(2, Flame)
 	play(m, 60)
 	for i := 0; i < 400; i++ {
 		m.Update(1.0/30, beat.Output{})
@@ -53,7 +53,7 @@ func TestSilenceIsDimAndBarsStayBounded(t *testing.T) {
 }
 
 func TestBadInputIsSafe(t *testing.T) {
-	m := NewModel(3, Kind(99), Glitch)
+	m := NewModel(3, Kind(99), Cut)
 	nan := 0.0
 	nan = nan / nan
 	m.Update(nan, beat.Output{Level: nan, BPM: nan, Playing: true})
@@ -66,7 +66,7 @@ func TestBadInputIsSafe(t *testing.T) {
 func TestStageSizes(t *testing.T) {
 	for mode := 1; mode <= 4; mode++ {
 		r := NewStageRenderer(3, mode, true)
-		m := NewModel(4, Neon, Aura, Void)
+		m := NewModel(4, Flame, Honey, Void)
 		play(m, 60)
 		img := r.Render(m.Scene())
 		if img.Bounds().Dx() != 360 || img.Bounds().Dy() != 640 {

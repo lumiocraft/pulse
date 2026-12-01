@@ -60,24 +60,29 @@ func expf(x float64) float64 {
 
 // WriteGIF encodes frames as a looping GIF with a palette built from the frames themselves.
 func WriteGIF(w io.Writer, frames []*image.RGBA, delayCS int) error {
-	counts := map[uint16]int{}
+	counts := map[uint32]int{}
 	for _, f := range frames {
 		for i := 0; i+3 < len(f.Pix); i += 4 {
-			k := uint16(f.Pix[i]>>4)<<8 | uint16(f.Pix[i+1]>>4)<<4 | uint16(f.Pix[i+2]>>4)
+			k := uint32(f.Pix[i])<<16 | uint32(f.Pix[i+1])<<8 | uint32(f.Pix[i+2])
 			counts[k]++
 		}
 	}
-	keys := make([]uint16, 0, len(counts))
+	keys := make([]uint32, 0, len(counts))
 	for k := range counts {
 		keys = append(keys, k)
 	}
-	sort.Slice(keys, func(i, j int) bool { return counts[keys[i]] > counts[keys[j]] })
+	sort.Slice(keys, func(i, j int) bool {
+		if counts[keys[i]] != counts[keys[j]] {
+			return counts[keys[i]] > counts[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
 	if len(keys) > 255 {
 		keys = keys[:255]
 	}
 	pal := color.Palette{}
 	for _, k := range keys {
-		pal = append(pal, color.RGBA{uint8(k>>8&15)*17 + 0, uint8(k>>4&15) * 17, uint8(k&15) * 17, 255})
+		pal = append(pal, color.RGBA{uint8(k >> 16), uint8(k >> 8), uint8(k), 255})
 	}
 	g := &gif.GIF{LoopCount: 0}
 	for _, f := range frames {
