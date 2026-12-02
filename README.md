@@ -4,7 +4,7 @@
 
 <h1 align="center">Lumio Pulse</h1>
 
-<p align="center"><a href="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-pulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/lumiocraft/lumio-pulse/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-pulse?color=555555" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f.svg" alt="License: MIT"></a></p>
+<p align="center"><a href="https://github.com/lumiocraft/pulse/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/pulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/lumiocraft/pulse/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/pulse?color=555555" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f.svg" alt="License: MIT"></a></p>
 
 <p align="center">
   A small, flat, warm audio visualizer for your Windows desktop.<br>

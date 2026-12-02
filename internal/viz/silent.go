@@ -1,5 +1,5 @@
 package viz
 
-import "github.com/lumiocraft/lumio-pulse/internal/beat"
+import "github.com/lumiocraft/pulse/internal/beat"
 
 var beatSilent = beat.Output{}

@@ -20,8 +20,8 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-pulse/internal/beat"
-	"github.com/lumiocraft/lumio-pulse/internal/viz"
+	"github.com/lumiocraft/pulse/internal/beat"
+	"github.com/lumiocraft/pulse/internal/viz"
 )
 
 var (
@@ -135,7 +135,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioPulse"
-	repoURL    = "https://github.com/lumiocraft/lumio-pulse"
+	repoURL    = "https://github.com/lumiocraft/pulse"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)

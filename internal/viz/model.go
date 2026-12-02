@@ -6,7 +6,7 @@ import (
 	"math"
 	"math/rand"
 
-	"github.com/lumiocraft/lumio-pulse/internal/beat"
+	"github.com/lumiocraft/pulse/internal/beat"
 )
 
 // Kind picks the colour theme.

@@ -10,7 +10,7 @@ import (
 	"image/png"
 	"os"
 
-	"github.com/lumiocraft/lumio-pulse/internal/viz"
+	"github.com/lumiocraft/pulse/internal/viz"
 )
 
 var version = "1.1.1"
