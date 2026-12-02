@@ -101,3 +101,7 @@ The result is `dist/Pulse-1.2.0-windows-amd64.zip`. Pure Go, no cgo.
 ## License
 
 MIT, see [LICENSE](LICENSE). Code and art are original; see [NOTICE.md](NOTICE.md). The beat finder and window shell are reused from the author's own BeatPet.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
