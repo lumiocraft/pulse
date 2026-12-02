@@ -38,6 +38,17 @@ Solid fills only: warm charcoal panels, one hue family per theme, hard edges. No
 
 To uninstall: choose **Quit** in the tray menu, then delete the extracted folder. If you turned on **Start with Windows**, switch it off in the menu first (it writes a `Pulse` value (older versions used `LumioPulse`, which 1.2.0 cleans up) under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). To remove saved settings too, delete `%AppData%\Pulse` (and `%AppData%\Lumio\Pulse` if you used 1.1.x).
 
+## Step by step
+
+1. **Play any audio.** One panel reacts to the beat (Rings shown).
+   ![Step 1: one panel](assets/step1.png)
+2. **Right-click, set Panels to 2 or 3.** Each panel can use its own theme and mode.
+   ![Step 2: panels side by side](assets/step2.png)
+3. **Pick themes and modes**, for example Sunset and Fern next to Rings.
+   ![Step 3: three themes](assets/step3.png)
+
+These are frames of `assets/demo.gif`, drawn by the app's own renderer (`pulse.exe --export-gif`). They are not captures of a real Windows desktop.
+
 ## What it does
 
 - Play any music or video audio. A transparent, always-on-top panel reacts on the beat.
