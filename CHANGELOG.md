@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Renamed everywhere from "Lumio Pulse" to "Pulse" (window title, tray tip, menu, executable `pulse.exe`, ZIP names `Pulse-<version>-windows-<arch>.zip`, autostart value `Pulse`, settings folder `%AppData%\Pulse`). Existing settings are read from the old folder on first run, and the old autostart value is removed when you toggle Start with Windows. No change to beat detection or looks.
+
 ## 1.1.1
 
 Restyle. Beat detection and the motion model are unchanged.

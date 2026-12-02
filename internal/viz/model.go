@@ -1,4 +1,4 @@
-// Package viz holds the platform independent part of Lumio Pulse: the
+// Package viz holds the platform independent part of Pulse: the
 // beat-driven motion model and the software renderer for the visualizer themes.
 package viz
 

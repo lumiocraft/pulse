@@ -1,6 +1,6 @@
 # Notices
 
-Lumio Pulse is original code and original art (every theme is drawn in code). No code or art was copied from other visualizer projects.
+Pulse is original code and original art (every theme is drawn in code). No code or art was copied from other visualizer projects.
 
 Third-party Go modules:
 

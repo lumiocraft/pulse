@@ -1,4 +1,4 @@
-// Lumio Pulse: flat, warm audio visualizer themes for your desktop.
+// Pulse: flat, warm audio visualizer themes for your desktop.
 package main
 
 import (
@@ -13,7 +13,7 @@ import (
 	"github.com/lumiocraft/pulse/internal/viz"
 )
 
-var version = "1.1.1"
+var version = "1.2.0"
 
 func main() {
 	var (
@@ -26,7 +26,7 @@ func main() {
 	flag.Parse()
 	switch {
 	case *showVer:
-		fmt.Println("Lumio Pulse", version)
+		fmt.Println("Pulse", version)
 	case *gifOut != "":
 		s := *scale
 		if s <= 0 {
@@ -47,7 +47,7 @@ func main() {
 		check(writeSheet(*sheet))
 	default:
 		if err := run(*scale, *selftst); err != nil {
-			fmt.Fprintln(os.Stderr, "lumio-pulse:", err)
+			fmt.Fprintln(os.Stderr, "pulse:", err)
 			os.Exit(1)
 		}
 	}

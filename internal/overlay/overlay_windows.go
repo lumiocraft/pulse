@@ -131,11 +131,12 @@ const (
 	idQuit     = 4
 	idSizeBase = 10
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioPulse"
-	repoURL    = "https://github.com/lumiocraft/pulse"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Pulse"
+	oldRunValue = "LumioPulse"
+	repoURL     = "https://github.com/lumiocraft/pulse"
 )
 
 var hwndTopmost = ^uintptr(0) // HWND_TOPMOST (-1)
@@ -224,7 +225,7 @@ const (
 	swHide       = 0
 )
 
-// Config is stored in %AppData%\Lumio\Pulse\config.json.
+// Config is stored in %AppData%\Pulse\config.json.
 type Config struct {
 	Stage      int
 	NoCaptions bool
@@ -287,12 +288,25 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "Pulse", "config.json")
+}
+
+// oldCfgPath is where versions before 1.2.0 stored the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "Pulse", "config.json")
 }
 
 func (a *app) loadConfig() {
 	a.cfg = Config{Scale: 1.0, Crew: 1}
-	if b, err := os.ReadFile(cfgPath()); err == nil {
+	b, err := os.ReadFile(cfgPath())
+	if err != nil {
+		b, err = os.ReadFile(oldCfgPath())
+	}
+	if err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
 	}
 	if math.IsNaN(a.cfg.Scale) || math.IsInf(a.cfg.Scale, 0) || a.cfg.Scale < 0.4 || a.cfg.Scale > 3 {
@@ -353,7 +367,7 @@ func Run(version string, scale float64, selftest bool) error {
 
 	pSetProcessDPIAware.Call()
 	initCOM()
-	mname := `Local\LumioPulseSingleton`
+	mname := `Local\PulseSingleton`
 	if selftest {
 		mname += "Test"
 	}
@@ -383,7 +397,7 @@ func Run(version string, scale float64, selftest bool) error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioPulseWindow")
+	cls := u16("PulseWindow")
 	wc := wndClassEx{Size: uint32(unsafe.Sizeof(wndClassEx{})), WndProc: syscall.NewCallback(wndProc), Instance: inst, Cursor: cur, ClassName: cls}
 	if r, _, e := pRegisterClassEx.Call(uintptr(unsafe.Pointer(&wc))); r == 0 {
 		return fmt.Errorf("RegisterClassEx: %w", e)
@@ -393,7 +407,7 @@ func Run(version string, scale float64, selftest bool) error {
 		ex |= wsExTransp
 	}
 	hwnd, _, e := pCreateWindowEx.Call(ex,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Pulse"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Pulse"))), wsPopup,
 		0, 0, uintptr(a.rend.W), uintptr(a.rend.H), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -749,6 +763,9 @@ func (a *app) autorunOn() bool {
 	}
 	defer k.Close()
 	_, _, err = k.GetStringValue(runValue)
+	if err != nil {
+		_, _, err = k.GetStringValue(oldRunValue)
+	}
 	return err == nil
 }
 
@@ -760,10 +777,12 @@ func (a *app) setAutorun(on bool) {
 	defer k.Close()
 	if on {
 		if exe, err := os.Executable(); err == nil {
+			_ = k.DeleteValue(oldRunValue)
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -783,7 +802,7 @@ func (a *app) showMenu() {
 		fill(m)
 		add(menu, mfPopup, m, title)
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio Pulse "+a.version)
+	add(menu, mfString|mfGrayed, 0, "Pulse "+a.version)
 	status := "Audio: waiting for an output device"
 	if a.cfg.Demo {
 		status = "Audio: internal demo rhythm"
@@ -834,7 +853,7 @@ func (a *app) showMenu() {
 	add(menu, chk(a.cfg.Lock), idLock, "Click-through (mouse passes through)")
 	add(menu, chk(a.autorunOn()), idAutorun, "Start with Windows")
 	add(menu, mfString, idResetPos, "Bring back to this screen")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "Pulse on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
@@ -945,7 +964,7 @@ func (a *app) rebuild() {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Pulse")
+	tip, _ := windows.UTF16FromString("Pulse")
 	copy(nd.Tip[:], tip)
 	return nd
 }

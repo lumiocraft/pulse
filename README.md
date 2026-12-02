@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Pulse: flat warm audio visualizer themes" width="640">
+  <img src="assets/demo.gif" alt="Pulse: flat warm audio visualizer themes" width="640">
 </p>
 
-<h1 align="center">Lumio Pulse</h1>
+<h1 align="center">Pulse</h1>
 
 <p align="center"><a href="https://github.com/lumiocraft/pulse/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/pulse/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/lumiocraft/pulse/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/pulse?color=555555" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f.svg" alt="License: MIT"></a></p>
 
@@ -32,11 +32,11 @@ Solid fills only: warm charcoal panels, one hue family per theme, hard edges. No
 ## Install and uninstall
 
 1. Open [Releases](../../releases/latest) and download the ZIP for your PC: `amd64` for most Windows PCs, `arm64` for Windows on ARM.
-2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\LumioPulse-1.1.1-windows-amd64.zip -Algorithm SHA256`.
-3. Extract the ZIP and run `lumio-pulse.exe`. No installer, login or internet needed.
+2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\Pulse-1.2.0-windows-amd64.zip -Algorithm SHA256`.
+3. Extract the ZIP and run `pulse.exe`. No installer, login or internet needed.
 4. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
 
-To uninstall: choose **Quit** in the tray menu, then delete the extracted folder. If you turned on **Start with Windows**, switch it off in the menu first (it writes a `LumioPulse` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). To remove saved settings too, delete `%AppData%\Lumio\Pulse`.
+To uninstall: choose **Quit** in the tray menu, then delete the extracted folder. If you turned on **Start with Windows**, switch it off in the menu first (it writes a `Pulse` value (older versions used `LumioPulse`, which 1.2.0 cleans up) under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`). To remove saved settings too, delete `%AppData%\Pulse` (and `%AppData%\Lumio\Pulse` if you used 1.1.x).
 
 ## What it does
 
@@ -56,9 +56,9 @@ To uninstall: choose **Quit** in the tray menu, then delete the extracted folder
 | Drag the panel | Moves it, position is saved |
 | Right-click the panel or tray icon | Menu: Pause, Theme, Panels, Mode, Size, Hide in full-screen, Click-through, Reduced motion, Demo mode, Filming stage, Start with Windows, Quit |
 
-Command line (all optional): `lumio-pulse.exe --scale 1.4`, `--export-gif x.gif`, `--export-sheet x.png`, `--version`, `--selftest`.
+Command line (all optional): `pulse.exe --scale 1.4`, `--export-gif x.gif`, `--export-sheet x.png`, `--version`, `--selftest`.
 
-Settings live in `%AppData%\Lumio\Pulse\config.json`.
+Settings live in `%AppData%\Pulse\config.json`.
 
 ## Privacy
 
@@ -85,8 +85,8 @@ sh build.sh          # Linux, macOS, Git Bash
 ./build.ps1          # Windows PowerShell
 ```
 
-The result is `dist/LumioPulse-1.1.1-windows-amd64.zip`. Pure Go, no cgo.
+The result is `dist/Pulse-1.2.0-windows-amd64.zip`. Pure Go, no cgo.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Code and art are original; see [NOTICE.md](NOTICE.md). The beat finder and window shell are reused from the author's own Lumio BeatPet.
+MIT, see [LICENSE](LICENSE). Code and art are original; see [NOTICE.md](NOTICE.md). The beat finder and window shell are reused from the author's own BeatPet.
