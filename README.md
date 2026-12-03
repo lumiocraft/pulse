@@ -32,7 +32,7 @@ Solid fills only: warm charcoal panels, one hue family per theme, hard edges. No
 ## Install and uninstall
 
 1. Open [Releases](../../releases/latest) and download the ZIP for your PC: `amd64` for most Windows PCs, `arm64` for Windows on ARM.
-2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\Pulse-1.2.0-windows-amd64.zip -Algorithm SHA256`.
+2. Optional check: compare the ZIP's SHA-256 with `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\pulse-1.2.0-windows-amd64.zip -Algorithm SHA256`.
 3. Extract the ZIP and run `pulse.exe`. No installer, login or internet needed.
 4. The executable is unsigned, so Windows SmartScreen may warn. Only run downloads you trust.
 
@@ -96,7 +96,7 @@ sh build.sh          # Linux, macOS, Git Bash
 ./build.ps1          # Windows PowerShell
 ```
 
-The result is `dist/Pulse-1.2.0-windows-amd64.zip`. Pure Go, no cgo.
+The result is `dist/pulse-1.2.0-windows-amd64.zip`. Pure Go, no cgo.
 
 ## License
 
